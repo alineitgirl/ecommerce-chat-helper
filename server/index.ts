@@ -1,7 +1,7 @@
 import 'dotenv/config'
 import express, { Express, Request, Response} from "express"
 import { MongoClient } from "mongodb"
-//import { callAgent } from './agent'
+import { callAgent } from "./agent.js"
 import cors from 'cors'
 
 const app : Express = express()
@@ -28,7 +28,7 @@ async function startServer() {
             console.log(initialMessage)
             try {
                 
-                //const response = await callAgent(client, initialMessage, threadId)
+                const response = await callAgent(client, initialMessage, threadId)
                 res.json({ threadId, res})
             } catch (error) {
                 console.log('Error starting conversation: ', error)
@@ -42,7 +42,7 @@ async function startServer() {
 
             try {
                 
-                //const response = await callAgent(client, message, threadId)
+                const response = await callAgent(client, message, threadId)
                 res.json({ res})
 
             } catch (error) {
